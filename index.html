@@ -1,35 +1,67 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
   <head>
     <meta charset="UTF-8">
     <meta name="author" content="Xi Lin">
-    <meta name="description" content="Xi Lin, Professor in the School of Mathematics and Statistics at Xi'an Jiaotong University. Research interests: multi-objective optimization, learning-based optimization, LLM-based automated algorithm design, and evolutionary computation.">
+    <meta name="description" content="Xi Lin, Professor in the School of Mathematics and Statistics at Xi'an Jiaotong University. Research interests: multi-objective optimization, learning-based optimization, LLM-based automated algorithm design, and computational intelligence.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Xi Lin</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231772d0'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='28' font-weight='700'%3EXL%3C/text%3E%3C/svg%3E">
     <!-- If you add a custom favicon later, uncomment the line below: -->
     <!-- <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon"> -->
-    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261230">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261230-v2">
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get('lang');
+        var saved = null;
+        try { saved = localStorage.getItem('preferred-lang'); } catch (e) {}
+        var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' ? 'zh' : 'en');
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+        document.title = lang === 'zh' ? '林熙 (Xi Lin)' : 'Xi Lin';
+      })();
+    </script>
   </head>
 
   <body>
     <main class="container">
+      <!-- Single-Row Top Navigation & Language Switcher -->
+      <div class="top-bar">
+        <nav class="section-nav" aria-label="Page sections">
+          <a href="#preprints"><span class="lang-en">Preprints</span><span class="lang-zh">近期工作</span></a><span class="sep">&middot;</span><a href="#publications"><span class="lang-en">Publications</span><span class="lang-zh">精选论文</span></a><span class="sep">&middot;</span><a href="#surveys"><span class="lang-en">Surveys</span><span class="lang-zh">综述论文</span></a><span class="sep">&middot;</span><a href="#packages"><span class="lang-en">Packages</span><span class="lang-zh">开源工具</span></a><span class="sep">&middot;</span><a href="#service"><span class="lang-en">Service</span><span class="lang-zh">学术服务</span></a>
+        </nav>
+        <div class="lang-switch-group" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-option" data-set-lang="en">EN</button><span class="sep">/</span><button type="button" class="lang-option" data-set-lang="zh">中文</button>
+        </div>
+      </div>
+
       <!-- Hero / Bio -->
       <header class="hero">
         <div class="hero-text">
-          <h1 class="name">Xi Lin (林熙)</h1>
-          <p>
-            Xi Lin is a Professor in the <a href="https://math.xjtu.edu.cn/Home.htm">School of Mathematics and Statistics</a> at Xi'an Jiaotong University. He was a postdoctoral research fellow in the <a href="https://www.cs.cityu.edu.hk/">Department of Computer Science</a> at City University of Hong Kong, working with <a href="https://www.cs.cityu.edu.hk/~qzhan7/index.html">Prof. Qingfu Zhang</a>. He received the B.Sc. degree from <a href="https://www.scut.edu.cn/en/">South China University of Technology</a>, the M.A. degree from <a href="https://www.columbia.edu/">Columbia University</a>, and the Ph.D. degree from <a href="https://www.cityu.edu.hk/">City University of Hong Kong</a> under the supervision of <a href="https://www.cs.cityu.edu.hk/~qzhan7/index.html">Prof. Qingfu Zhang</a> and <a href="https://www.ln.edu.hk/po/professor-sam-kwong-tak-wu">Prof. Sam Kwong</a>.
-          </p>
-          <p>
-            His research interests include multi-objective optimization, learning-based optimization, LLM-based automated algorithm design, and evolutionary computation. His work has been published in top-tier machine learning conferences such as ICML, NeurIPS, and ICLR. He serves as an Area Chair for NeurIPS and ICLR, and as an Action/Associate Editor for the Transactions on Machine Learning Research (<a href="https://jmlr.org/tmlr/">TMLR</a>) and IEEE Computational Intelligence Letters (<a href="https://cis.ieee.org/publications/ieee-computational-intelligence-letters">IEEE CIL</a>). He regularly reviews for numerous machine learning and evolutionary computation conferences and journals, and has received several outstanding reviewer awards from ICML, ICLR, and TMLR.
-          </p>
+          <h1 class="name">
+            <span class="lang-en">Xi Lin (林熙)</span>
+            <span class="lang-zh">林熙 (Xi Lin)</span>
+          </h1>
+          <div class="lang-en">
+            <p>
+              Xi Lin is a Professor in the <a href="https://math.xjtu.edu.cn/Home.htm">School of Mathematics and Statistics</a> at Xi'an Jiaotong University. He received the B.Sc. degree from <a href="https://www.scut.edu.cn/en/">South China University of Technology</a>, the M.A. degree from <a href="https://www.columbia.edu/">Columbia University</a>, and the Ph.D. degree from <a href="https://www.cityu.edu.hk/">City University of Hong Kong</a>, where he was a member of the <a href="https://optima.cs.cityu.edu.hk/">Optima Group</a>, supervised by <a href="https://www.cs.cityu.edu.hk/~qzhan7/index.html">Prof. Qingfu Zhang</a> and co-supervised by <a href="https://www.ln.edu.hk/po/professor-sam-kwong-tak-wu">Prof. Sam Kwong</a>. Subsequently, he was a postdoctoral research fellow in the <a href="https://www.cs.cityu.edu.hk/">Department of Computer Science</a> at City University of Hong Kong, advised by <a href="https://www.cs.cityu.edu.hk/~qzhan7/index.html">Prof. Qingfu Zhang</a>.
+            </p>
+            <p>
+              His research interests include multi-objective optimization, learning-based optimization, LLM-based automated algorithm design, and computational intelligence. His work has been published in top-tier machine learning conferences such as ICML, NeurIPS, and ICLR. He serves as an Area Chair for NeurIPS and ICLR, and as an Action/Associate Editor for the Transactions on Machine Learning Research (<a href="https://jmlr.org/tmlr/">TMLR</a>) and IEEE Computational Intelligence Letters (<a href="https://cis.ieee.org/publications/ieee-computational-intelligence-letters">IEEE CIL</a>). He regularly reviews for numerous machine learning and computational intelligence conferences and journals, and has received several outstanding reviewer awards from ICML, ICLR, and TMLR.
+            </p>
+          </div>
+          <div class="lang-zh">
+            <p>
+              林熙，博士，西安交通大学<a href="https://math.xjtu.edu.cn/index.htm">数学与统计学院</a>教授、博士生导师，国家高层次青年人才（海外）、西安交通大学青年拔尖A类人才，主持国家自然科学基金优秀青年科学基金项目（海外）及面上项目两项国家级项目。本科毕业于<a href="https://www.scut.edu.cn">华南理工大学</a>，硕士毕业于<a href="https://www.columbia.edu/">哥伦比亚大学</a>，博士毕业于<a href="https://www.cityu.edu.hk/">香港城市大学</a> <a href="https://optima.cs.cityu.edu.hk/">Optima Group</a>，师从<a href="https://www.cs.cityu.edu.hk/~qzhan7/index.html">张青富教授</a>，副导师为<a href="https://www.ln.edu.hk/po/professor-sam-kwong-tak-wu">邝得互教授</a>。博士毕业后在香港城市大学<a href="https://www.cs.cityu.edu.hk/">计算机科学系</a>从事博士后研究，导师为<a href="https://www.cs.cityu.edu.hk/~qzhan7/index.html">张青富教授</a>。
+            </p>
+            <p>
+              主要研究方向包括多目标优化、基于学习的优化、基于大模型的自动算法设计以及计算智能。研究成果发表于 ICML、NeurIPS、ICLR 等机器学习顶级国际会议。担任 NeurIPS 和 ICLR 领域主席（Area Chair），以及 Transactions on Machine Learning Research（<a href="https://jmlr.org/tmlr/">TMLR</a>）和 IEEE Computational Intelligence Letters（<a href="https://cis.ieee.org/publications/ieee-computational-intelligence-letters">IEEE CIL</a>）编委（Action/Associate Editor）。长期担任多个机器学习与计算智能国际会议和期刊审稿人，多次获得 ICML、ICLR 和 TMLR 优秀审稿人奖。
+            </p>
+          </div>
           <p class="hero-links">
-            <a href="mailto:xi.lin@xjtu.edu.cn">Email</a><span class="sep">/</span><a href="https://scholar.google.com/citations?user=QB_MUboAAAAJ&amp;hl=en">Google Scholar</a><span class="sep">/</span><a href="https://github.com/Xi-L/">GitHub</a>
+            <a href="mailto:xi.lin@xjtu.edu.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a><span class="sep">/</span><a href="https://scholar.google.com/citations?user=QB_MUboAAAAJ&amp;hl=en">Google Scholar</a><span class="sep">/</span><a href="https://github.com/Xi-L/">GitHub</a><span class="sep lang-inline-sep">/</span><a href="?lang=zh" class="lang-inline-link lang-en" data-set-lang="zh">中文主页</a><a href="?lang=en" class="lang-inline-link lang-zh" data-set-lang="en">English Website</a>
           </p>
-          <nav class="section-nav" aria-label="Page sections">
-            <a href="#preprints">Preprints</a><span class="sep">&middot;</span><a href="#publications">Publications</a><span class="sep">&middot;</span><a href="#surveys">Surveys</a><span class="sep">&middot;</span><a href="#packages">Packages</a><span class="sep">&middot;</span><a href="#service">Service</a>
-          </nav>
         </div>
 
         <div class="hero-photo">
@@ -47,9 +79,10 @@
 
       <!-- Preprints -->
       <section class="section" id="preprints">
-        <h2>Preprints</h2>
+        <h2><span class="lang-en">Preprints</span><span class="lang-zh">近期工作</span></h2>
         <p class="section-note">
-          (*: equal contribution, <u>underlined</u>: mentored/co-mentored student or postdoc first author, <sup>#</sup>: corresponding author)
+          <span class="lang-en">(*: equal contribution, <u>underlined</u>: mentored/co-mentored student or postdoc first author, <sup>#</sup>: corresponding author)</span>
+          <span class="lang-zh">（*：共同第一作者，<u>下划线</u>：指导/共同指导的学生或博士后第一作者，<sup>#</sup>：通讯作者）</span>
         </p>
 
         <ul class="pub-list">
@@ -65,7 +98,7 @@
             <div class="papertitle">Survey on Neural Routing Solvers</div>
             <div class="pub-authors"><u>Yunpeng Ba</u>, <strong>Xi Lin</strong>, Changliang Zhou, Ruihao Zheng, Zhenkun Wang, Xinyan Liang, Zhichao Lu, Jianyong Sun, Yuhua Qian, Qingfu Zhang</div>
             <div class="pub-links">
-              <a href="https://arxiv.org/pdf/2602.21761">pdf</a><span class="sep">/</span><a href="https://arxiv.org/abs/2602.21761">arXiv</a>
+              <a href="https://arxiv.org/pdf/2602.21761">pdf</a><span class="sep">/</span><a href="https://arxiv.org/abs/2602.21761">arXiv</a><span class="sep">/</span><a href="https://github.com/CIAM-Group/NRS_Survey">code</a>
               <span class="pub-tags">
                 <button type="button" class="topic-tag" data-filter="lbo">Learning-based Optimization</button>
               </span>
@@ -109,9 +142,10 @@
 
       <!-- Selected Publications -->
       <section class="section" id="publications">
-        <h2>Selected Publications</h2>
+        <h2><span class="lang-en">Selected Publications</span><span class="lang-zh">精选论文</span></h2>
         <p class="section-note">
-          (*: equal contribution, <u>underlined</u>: mentored/co-mentored student or postdoc first author, <sup>#</sup>: corresponding author; full list on <a href="https://scholar.google.com/citations?user=QB_MUboAAAAJ&amp;hl=en">Google Scholar</a>)
+          <span class="lang-en">(*: equal contribution, <u>underlined</u>: mentored/co-mentored student or postdoc first author, <sup>#</sup>: corresponding author; full list on <a href="https://scholar.google.com/citations?user=QB_MUboAAAAJ&amp;hl=en">Google Scholar</a>)</span>
+          <span class="lang-zh">（*：共同第一作者，<u>下划线</u>：指导/共同指导的学生或博士后第一作者，<sup>#</sup>：通讯作者；完整论文列表见 <a href="https://scholar.google.com/citations?user=QB_MUboAAAAJ&amp;hl=en">Google Scholar</a>）</span>
         </p>
 
         <div class="filter-bar" role="group" aria-label="Filter publications by topic">
@@ -700,14 +734,14 @@
 
       <!-- Surveys -->
       <section class="section" id="surveys">
-        <h2>Surveys</h2>
+        <h2><span class="lang-en">Surveys</span><span class="lang-zh">综述论文</span></h2>
         <ul class="pub-list">
           <li class="pub-item">
             <div class="papertitle">Survey on Neural Routing Solvers</div>
             <div class="pub-authors"><u>Yunpeng Ba</u>, <strong>Xi Lin</strong>, Changliang Zhou, Ruihao Zheng, Zhenkun Wang, Xinyan Liang, Zhichao Lu, Jianyong Sun, Yuhua Qian, Qingfu Zhang</div>
             <div class="pub-venue"><em>Preprint</em>, 2026</div>
             <div class="pub-links">
-              <a href="https://arxiv.org/pdf/2602.21761">pdf</a><span class="sep">/</span><a href="https://arxiv.org/abs/2602.21761">arXiv</a>
+              <a href="https://arxiv.org/pdf/2602.21761">pdf</a><span class="sep">/</span><a href="https://arxiv.org/abs/2602.21761">arXiv</a><span class="sep">/</span><a href="https://github.com/CIAM-Group/NRS_Survey">code</a>
               <span class="pub-tags">
                 <button type="button" class="topic-tag" data-filter="lbo">Learning-based Optimization</button>
               </span>
@@ -752,7 +786,7 @@
 
       <!-- Packages -->
       <section class="section" id="packages">
-        <h2>Packages</h2>
+        <h2><span class="lang-en">Packages</span><span class="lang-zh">开源工具</span></h2>
         <ul class="pub-list">
           <li class="pub-item">
             <div class="papertitle">LibMOON: A Gradient-based MultiObjective OptimizatioN Library in PyTorch</div>
@@ -783,19 +817,19 @@
 
       <!-- Academic Service -->
       <section class="section" id="service">
-        <h2>Academic Service</h2>
+        <h2><span class="lang-en">Academic Service</span><span class="lang-zh">学术服务</span></h2>
         <ul class="service-list">
-          <li><strong>Area Chair:</strong> NeurIPS, ICLR</li>
+          <li><strong><span class="lang-en">Area Chair:</span><span class="lang-zh">领域主席（Area Chair）：</span></strong> NeurIPS, ICLR</li>
           <li>
-            <strong>Action/Associate Editor:</strong>
+            <strong><span class="lang-en">Action/Associate Editor:</span><span class="lang-zh">编委（Action/Associate Editor）：</span></strong>
             Transactions on Machine Learning Research (<a href="https://jmlr.org/tmlr/">TMLR</a>),
             IEEE Computational Intelligence Letters (<a href="https://cis.ieee.org/publications/ieee-computational-intelligence-letters">IEEE CIL</a>)
           </li>
-          <li><strong>Conference Reviewer:</strong> ICML, ICLR, NeurIPS, AISTATS, AAAI, IJCAI, GECCO, CEC, SSCI</li>
-          <li><strong>Journal Reviewer:</strong> JMLR, TMLR, TPAMI, TEVC, TCYB, TNNLS, TAI, TETCI, NN, SWEVO, COR</li>
-          <li><strong>Grant Reviewer:</strong> FWO Postdoctoral Fellowship</li>
+          <li><strong><span class="lang-en">Conference Reviewer:</span><span class="lang-zh">会议审稿人：</span></strong> ICML, ICLR, NeurIPS, AISTATS, AAAI, IJCAI, GECCO, CEC, SSCI</li>
+          <li><strong><span class="lang-en">Journal Reviewer:</span><span class="lang-zh">期刊审稿人：</span></strong> JMLR, TMLR, TPAMI, TEVC, TCYB, TNNLS, TAI, TETCI, NN, SWEVO, COR</li>
+          <li><strong><span class="lang-en">Grant Reviewer:</span><span class="lang-zh">基金评审人：</span></strong> FWO Postdoctoral Fellowship</li>
           <li>
-            <strong>Awards:</strong>
+            <strong><span class="lang-en">Awards:</span><span class="lang-zh">审稿荣誉：</span></strong>
             <ul class="awards-list">
               <li>Gold Reviewer, ICML 2026</li>
               <li>Notable Reviewer, ICLR 2025</li>
@@ -809,13 +843,41 @@
 
       <footer class="site-footer">
         <p>
-          This website's design is adapted from <a href="https://github.com/jonbarron/jonbarron_website">Jon Barron's public academic website</a>.
+          <span class="lang-en">This website's design is adapted from <a href="https://github.com/jonbarron/jonbarron_website">Jon Barron's public academic website</a>.</span>
+          <span class="lang-zh">本主页版式改编自 <a href="https://github.com/jonbarron/jonbarron_website">Jon Barron 的公开学术主页模板</a>。</span>
         </p>
       </footer>
     </main>
 
     <script>
       (function () {
+        // Language switcher (English / Chinese)
+        function setLanguage(lang, updateUrl) {
+          var normalized = lang === 'zh' ? 'zh' : 'en';
+          document.documentElement.setAttribute('data-lang', normalized);
+          document.documentElement.setAttribute('lang', normalized === 'zh' ? 'zh-CN' : 'en');
+          document.title = normalized === 'zh' ? '林熙 (Xi Lin)' : 'Xi Lin';
+          try { localStorage.setItem('preferred-lang', normalized); } catch (e) {}
+
+          if (updateUrl && window.history && window.history.replaceState) {
+            var url = new URL(window.location.href);
+            if (normalized === 'zh') {
+              url.searchParams.set('lang', 'zh');
+            } else {
+              url.searchParams.delete('lang');
+            }
+            window.history.replaceState(null, '', url.toString());
+          }
+        }
+
+        document.querySelectorAll('[data-set-lang]').forEach(function (el) {
+          el.addEventListener('click', function (e) {
+            e.preventDefault();
+            setLanguage(el.getAttribute('data-set-lang'), true);
+          });
+        });
+
+        // Topic filtering for Selected Publications
         var pubSection = document.getElementById('publications');
         if (!pubSection) return;
 
